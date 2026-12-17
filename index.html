@@ -20,46 +20,170 @@
   </head>
   <body>
     <div class="app">
-      <!-- Navigation -->
-      <header class="navbar">
+      <!-- Smart Auto-Hide Navigation Bar -->
+      <header id="navbar" class="navbar">
         <div class="container navbar-inner">
           <a href="#top" class="brand-mark">
             <span class="brand-title">The Man Looking For Death</span>
             <span class="brand-author">Sana Ur Rahman</span>
           </a>
 
+          <div class="navbar-right">
+            <nav class="nav-links" aria-label="Main navigation">
+              <a href="#epigraph" class="nav-link">Excerpt</a>
+              <a href="#read" class="nav-link">Read Book</a>
+              <a href="#support" class="nav-link nav-link-donate">Donate</a>
+            </nav>
+
+            <!-- 3-Line Settings Drawer Trigger -->
+            <button
+              type="button"
+              id="settings-open-btn"
+              class="settings-trigger ripple-target"
+              aria-label="Open settings and menu drawer"
+              aria-expanded="false"
+              aria-controls="settings-drawer"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Half-Screen Right-Side Settings & Feedback Drawer -->
+      <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+      <aside
+        id="settings-drawer"
+        class="settings-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title"
+        aria-hidden="true"
+      >
+        <div class="drawer-header">
+          <div>
+            <p class="drawer-kicker">Reader Panel</p>
+            <h2 id="drawer-title" class="drawer-title">Settings &amp; Feedback</h2>
+          </div>
           <button
             type="button"
-            id="nav-toggle"
-            class="nav-toggle"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="nav-links"
+            id="drawer-close-btn"
+            class="drawer-close ripple-target"
+            aria-label="Close settings panel"
           >
-            <svg id="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-            <svg id="close-icon" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
           </button>
-
-          <nav id="nav-links" class="nav-links" aria-label="Main navigation">
-            <a href="#epigraph" class="nav-link">Excerpt</a>
-            <a href="#read" class="nav-link">Read Book</a>
-            <a href="#support" class="nav-link">Donate</a>
-          </nav>
         </div>
-      </header>
+
+        <div class="drawer-body">
+          <!-- Quick Links inside Drawer -->
+          <div class="drawer-block">
+            <p class="drawer-label">Quick Navigation</p>
+            <div class="drawer-nav-grid">
+              <a href="#top" class="drawer-nav-pill ripple-target">Home</a>
+              <a href="#epigraph" class="drawer-nav-pill ripple-target">Excerpt</a>
+              <a href="#read" class="drawer-nav-pill ripple-target">Read Book</a>
+              <a href="#support" class="drawer-nav-pill drawer-nav-donate ripple-target">Donate</a>
+            </div>
+          </div>
+
+          <!-- Sound Preference -->
+          <div class="drawer-block">
+            <div class="drawer-row-between">
+              <div>
+                <p class="drawer-label" style="margin-bottom: 2px;">Page-Turn Sound</p>
+                <span class="drawer-hint">Paper flip audio on swipe/click</span>
+              </div>
+              <button
+                type="button"
+                id="drawer-sound-toggle"
+                class="toggle-switch active"
+                role="switch"
+                aria-checked="true"
+                aria-label="Toggle page turn sound"
+              >
+                <span class="toggle-knob"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Rating Option in Settings -->
+          <div class="drawer-block">
+            <p class="drawer-label">Rate This Book</p>
+            <p class="drawer-hint">Tap a star to save your personal rating:</p>
+            <div id="drawer-star-group" class="drawer-stars" role="radiogroup" aria-label="Rate this book from 1 to 5 stars">
+              <button type="button" class="rate-star-btn ripple-target" data-star="1" aria-label="1 star">★</button>
+              <button type="button" class="rate-star-btn ripple-target" data-star="2" aria-label="2 stars">★</button>
+              <button type="button" class="rate-star-btn ripple-target" data-star="3" aria-label="3 stars">★</button>
+              <button type="button" class="rate-star-btn ripple-target" data-star="4" aria-label="4 stars">★</button>
+              <button type="button" class="rate-star-btn ripple-target" data-star="5" aria-label="5 stars">★</button>
+            </div>
+            <p id="rating-feedback-msg" class="rating-saved-text"></p>
+          </div>
+
+          <!-- Feedback Form (Real Email Integration) -->
+          <div class="drawer-block">
+            <p class="drawer-label">Send Feedback via Email</p>
+            <form id="feedback-form" class="drawer-form">
+              <div class="form-field">
+                <label for="feedback-name" class="form-label">Your Name</label>
+                <input
+                  id="feedback-name"
+                  type="text"
+                  class="form-input"
+                  placeholder="Enter your name"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="feedback-email" class="form-label">Your Email (Optional)</label>
+                <input
+                  id="feedback-email"
+                  type="email"
+                  class="form-input"
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="feedback-message" class="form-label">Message / Feedback</label>
+                <textarea
+                  id="feedback-message"
+                  rows="3"
+                  class="form-input form-textarea"
+                  placeholder="Write your feedback about the book..."
+                  required
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                id="feedback-submit-btn"
+                class="btn btn-primary ripple-target"
+                style="width: 100%;"
+              >
+                Send Feedback
+              </button>
+
+              <div id="feedback-status" class="feedback-status hidden" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </aside>
 
       <main>
         <!-- Hero Section -->
         <section id="top" class="hero">
           <div class="container hero-grid">
-            <div>
+            <div class="hero-content reveal">
               <p class="hero-eyebrow">Official Digital Edition</p>
               <h1 class="hero-title">The Man Looking For Death</h1>
               <p class="hero-author-line">By Sana Ur Rahman</p>
@@ -69,7 +193,7 @@
               </p>
 
               <div class="hero-actions">
-                <a href="#read" class="btn btn-primary">
+                <a href="#read" class="btn btn-primary ripple-target">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
@@ -80,7 +204,7 @@
                 <a
                   href="./book.pdf"
                   download="The-Man-Looking-For-Death-Sana-Ur-Rahman.pdf"
-                  class="btn btn-secondary"
+                  class="btn btn-secondary ripple-target"
                 >
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -90,29 +214,61 @@
                   Download PDF
                 </a>
 
-                <a href="#support" class="btn btn-ghost">
+                <a href="#support" class="btn btn-donate ripple-target">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
-                  Support / Donate
+                  Donate Now
                 </a>
               </div>
             </div>
 
+            <!-- Original Cover + Left-Slide 4.5 Star Rating -->
             <div class="cover-showcase">
-              <div class="cover-frame">
-                <img
-                  id="cover-image"
-                  src="./cover.jpg"
-                  alt="Book cover of The Man Looking For Death by Sana Ur Rahman"
-                  class="cover-image"
-                />
-                <div id="cover-missing" class="cover-missing hidden">
-                  <strong>Original Cover Not Found</strong>
-                  <span>
-                    Upload your cover picture in the main project folder named as
-                    <code>cover.jpg</code>.
-                  </span>
+              <div class="cover-column">
+                <div class="cover-frame">
+                  <img
+                    id="cover-image"
+                    src="./cover.jpg"
+                    alt="Book cover of The Man Looking For Death by Sana Ur Rahman"
+                    class="cover-image"
+                  />
+                  <div id="cover-missing" class="cover-missing hidden">
+                    <strong>Original Cover Not Found</strong>
+                    <span>
+                      Upload your cover picture in the main project folder named as
+                      <code>cover.jpg</code>.
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Animated 4.5 Rating Badge Sliding in from Left -->
+                <div
+                  id="cover-rating-badge"
+                  class="cover-rating-badge"
+                  aria-label="Rated 4.5 out of 5 stars"
+                >
+                  <div class="rating-stars" aria-hidden="true">
+                    <!-- 4 Full Stars -->
+                    <svg class="star-svg star-full" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="star-svg star-full" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="star-svg star-full" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="star-svg star-full" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <!-- 1 Half Star -->
+                    <svg class="star-svg" viewBox="0 0 24 24">
+                      <defs>
+                        <linearGradient id="half-star-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="50%" stop-color="#e5cb9a" />
+                          <stop offset="50%" stop-color="rgba(255,255,255,0.16)" />
+                        </linearGradient>
+                      </defs>
+                      <path fill="url(#half-star-grad)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  </div>
+                  <div class="rating-meta">
+                    <span class="rating-score">4.5</span>
+                    <span class="rating-max">/ 5.0</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -122,27 +278,27 @@
         <div class="gold-rule"></div>
 
         <!-- Epigraph Section -->
-        <section id="epigraph" class="epigraph-section">
+        <section id="epigraph" class="epigraph-section reveal">
           <div class="container">
             <p class="epigraph-label">Chapter 5 — A Quiet Exit</p>
             <blockquote class="epigraph-quote">
               “I originally left home in search of peace—where is that peace now?”
             </blockquote>
-            <p class="epigraph-cite">— Sana Ur Rahman</p>
+            <p className="epigraph-cite" class="epigraph-cite">— Sana Ur Rahman</p>
           </div>
         </section>
 
         <div class="gold-rule"></div>
 
-        <!-- PDF Reader Section -->
-        <section id="read" class="reader-section">
+        <!-- Full-Page Swipeable PDF Reader Section -->
+        <section id="read" class="reader-section reveal">
           <div class="container">
             <div class="section-header">
               <p class="section-kicker">Full Book Reader</p>
               <h2 class="section-title">Read The Complete Edition</h2>
               <p class="section-subtitle">
-                Navigate page by page, zoom for comfortable reading, switch to
-                full-screen, or download the original PDF file.
+                Full-page reading view with swipe navigation, page-turn sound, zoom,
+                full-screen mode, and PDF download.
               </p>
             </div>
 
@@ -156,7 +312,7 @@
                   <button
                     type="button"
                     id="prev-page-btn"
-                    class="tool-btn"
+                    class="tool-btn ripple-target"
                     aria-label="Previous page"
                     disabled
                   >
@@ -183,7 +339,7 @@
                   <button
                     type="button"
                     id="next-page-btn"
-                    class="tool-btn"
+                    class="tool-btn ripple-target"
                     aria-label="Next page"
                     disabled
                   >
@@ -198,7 +354,7 @@
                   <button
                     type="button"
                     id="zoom-out-btn"
-                    class="tool-btn"
+                    class="tool-btn ripple-target"
                     aria-label="Zoom out"
                     disabled
                   >
@@ -209,12 +365,21 @@
                     </svg>
                   </button>
 
-                  <span id="zoom-readout" class="zoom-readout">120%</span>
+                  <button
+                    type="button"
+                    id="fit-page-btn"
+                    class="tool-btn tool-btn-fit active ripple-target"
+                    aria-label="Fit full page"
+                    title="Fit Full Page"
+                    disabled
+                  >
+                    <span id="zoom-readout">Fit</span>
+                  </button>
 
                   <button
                     type="button"
                     id="zoom-in-btn"
-                    class="tool-btn"
+                    class="tool-btn ripple-target"
                     aria-label="Zoom in"
                     disabled
                   >
@@ -228,8 +393,27 @@
 
                   <button
                     type="button"
+                    id="sound-toggle-btn"
+                    class="tool-btn ripple-target"
+                    aria-label="Mute page turn sound"
+                    title="Page Turn Sound"
+                  >
+                    <svg id="icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg id="icon-sound-off" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <line x1="23" y1="9" x2="17" y2="15"></line>
+                      <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                  </button>
+
+                  <button
+                    type="button"
                     id="fullscreen-btn"
-                    class="tool-btn"
+                    class="tool-btn ripple-target"
                     aria-label="Enter full screen"
                   >
                     <svg id="icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -249,7 +433,7 @@
                   <a
                     href="./book.pdf"
                     download="The-Man-Looking-For-Death-Sana-Ur-Rahman.pdf"
-                    class="tool-btn"
+                    class="tool-btn ripple-target"
                     aria-label="Download original PDF"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -276,11 +460,7 @@
                       <line x1="12" y1="16" x2="12.01" y2="16"></line>
                     </svg>
                     <p id="reader-error-text" class="error-message-text"></p>
-                    <button type="button" id="retry-pdf-btn" class="btn btn-secondary">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="1 4 1 10 7 10"></polyline>
-                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-                      </svg>
+                    <button type="button" id="retry-pdf-btn" class="btn btn-secondary ripple-target">
                       Retry Loading PDF
                     </button>
                   </div>
@@ -290,6 +470,10 @@
                   <canvas id="pdf-canvas" class="pdf-canvas"></canvas>
                 </div>
               </div>
+
+              <div id="swipe-hint" class="swipe-hint">
+                Swipe left or right on the page to turn pages
+              </div>
             </div>
           </div>
         </section>
@@ -297,7 +481,7 @@
         <div class="gold-rule"></div>
 
         <!-- Easypaisa Donation Section -->
-        <section id="support" class="donation-section">
+        <section id="support" class="donation-section reveal">
           <div class="container">
             <div class="section-header">
               <p class="section-kicker">Support The Work</p>
@@ -335,7 +519,7 @@
                       <button
                         type="button"
                         id="copy-number-btn"
-                        class="copy-btn"
+                        class="copy-btn ripple-target"
                         aria-label="Copy Easypaisa account number"
                       >
                         <svg id="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -393,16 +577,16 @@
                 <div class="form-field">
                   <span class="form-label">Suggested Amounts (PKR)</span>
                   <div class="amount-grid">
-                    <button type="button" class="amount-chip" data-amount="500">
+                    <button type="button" class="amount-chip ripple-target" data-amount="500">
                       Rs. 500
                     </button>
-                    <button type="button" class="amount-chip active" data-amount="1000">
+                    <button type="button" class="amount-chip active ripple-target" data-amount="1000">
                       Rs. 1,000
                     </button>
-                    <button type="button" class="amount-chip" data-amount="2500">
+                    <button type="button" class="amount-chip ripple-target" data-amount="2500">
                       Rs. 2,500
                     </button>
-                    <button type="button" class="amount-chip" data-amount="5000">
+                    <button type="button" class="amount-chip ripple-target" data-amount="5000">
                       Rs. 5,000
                     </button>
                   </div>
@@ -449,7 +633,7 @@
                   <button
                     type="submit"
                     id="save-ref-btn"
-                    class="btn btn-secondary"
+                    class="btn btn-donate ripple-target"
                     disabled
                   >
                     Save Transfer Reference Note
